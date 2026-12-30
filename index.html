@@ -2,7 +2,7 @@
 <html>
 <body>
 
-<h2>Animate Dead</h2>
+<h2>Animate Dead Calculator</h2>
 
 <p>Enter Settings</p>
 
@@ -12,7 +12,7 @@
         <div class="column">
             <div class="group">
                 <label>Wizard Level</label>
-                <input type="number" id="WizardLevelSelect" min="1" max="20" placeholder="#" value="1"style="width: 30px;" checked>
+                <input type="number" id="WizardLevelSelect" min="1" max="20" placeholder="#" value="1" style="width: 30px;" checked>
             </div>
             <div class="group">
                 <label>Necromancer?</label>
@@ -80,7 +80,8 @@
             <p>Horde Type: <span id="HordeTypeDisplay">Skeleton</span><br>
                 Alive:  <span id="UndeadCountDisplay">0</span>, Single Unit HP: <span id="HordeHPSingleDisplay">13</span>, Total HP: <span id="HordeHPTotalDisplay">0</span><br>
                 Damage: <span id="HordeDDiceDisplay">1d6</span> + <span id="HordeDModDisplay">3 Piercing</span><br>
-                Horde AC: <span id="HordeACDisplay">14</span>
+                Horde AC: <span id="HordeACDisplay">14</span><br>
+                Slot to Create/Control: <span id="SlotsToDisplay">0/0</span>
             </p>
         </div>
         <!-- Familar Status -->
@@ -94,27 +95,55 @@
     </div>
     <div class="container">
         <div class="Column">
-            <textarea id="HordeDamageTaken" rows="5" cols="30" placeholder="Horde Damage Here"></textarea>
+            <div class="textarea-container">
+                <textarea id="HordeDamageTaken" rows="15" cols="17" placeholder="Horde Damage Here"></textarea>
+                <!-- Damage Dealt -->
+                <p style="font-size: 16px;">Damage Mode: <select id="DamageMode" size="1">
+                    <option>Average</option>
+                    <option>Random</option>
+                </select>
+                <select id="AdvantageType" size="1">
+                    <option>Advantage</option>
+                    <option selected>None</option>
+                    <option>Disadvantage</option>
+                </select><br>
+                Target AC: <input type="number" id="TargetAC" min="1" max="25" placeholder="#" value="10" style="width: 30px;" checked><br>
+                Number of hits: <span id="NumberOfHitsPercentDisplay">70%</span> <span id="NumberOfHitsCountDisplay">0</span><br>
+                Total Damage: <span id="DamageDealtSingleDisplay">0</span> <span id="DamageDealthTotalDisplay">0</span>
+            </p>
+            </div>
         </div>
         <div class="Column">
-            <textarea id="FamilarDamageTaken" rows="5" cols="30" placeholder="Familar Damage Here"></textarea>
+            <div class="textarea-container">
+                <textarea id="FamilarDamageTaken" rows="15" cols="17" placeholder="Familar Damage Here"></textarea>
+                <textarea id="FamilarTempDamageTaken" rows="15" cols="17" placeholder="Familar Temp HP Damage Here"></textarea>
+            </div>
         </div>
     </div>
 </form>
 
 <style>
-  .container {
-    display: grid;
-    grid-template-columns: 1fr 1fr; /* Two equal columns */
-    gap: 20px; /* Space between columns */
-  }
-
-  /* Stack columns on small screens */
-  @media (max-width: 600px) {
     .container {
-      grid-template-columns: 1fr;
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Two equal columns */
+        gap: 20px; /* Space between columns */
     }
-  }
+
+    /* Stack columns on small screens */
+    @media (max-width: 600px) {
+        .container {
+        grid-template-columns: 1fr;
+        }
+    }
+    .textarea-container {
+        display: flex;
+        gap: 16px; /* Space between the textareas */
+    }
+
+    .textarea-container textarea {
+        height: 225px;
+        resize: vertical; /* Prevents horizontal dragging from breaking the layout */
+    }  
 </style>
 
 <!-- Test Zone -->

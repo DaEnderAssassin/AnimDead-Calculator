@@ -16,6 +16,9 @@ var  BFLevel = document.getElementById("BFLevelSelect").value;
 var  BFTypeBrute = document.getElementById("BruteSelect").checked;
 var  HordeDamageTaken = document.getElementById("HordeDamageTaken").value;
 var  FamilarDamageTaken = document.getElementById("FamilarDamageTaken").value;
+var  DamageMode = document.getElementById("DamageMode").value;
+var  Advantage = document.getElementById("AdvantageType").value;
+var  TargetAC = document.getElementById("TargetAC").value;
 
 //Damage Math
   //Horde
@@ -24,7 +27,7 @@ var  FamilarDamageTaken = document.getElementById("FamilarDamageTaken").value;
   var FamilarDMGTotal = FamilarDamageTaken.trim().split(/\r?\n/).reduce((sum, line) => sum + (Number(line) || 0), 0);
  
 
-//Stats
+//Data
   //PCs
   var ProfiencyBonusArray = [2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,6,6,6,6]
   var ProfiencyBonus = ProfiencyBonusArray[WizardLevel - 1]
@@ -34,14 +37,24 @@ var  FamilarDamageTaken = document.getElementById("FamilarDamageTaken").value;
   var Zombie = { HP: 15, AC: 8, AtkRoll: 3, DDice: "1d6", DMod: 1, DType: "Bludgeoning" };
   //Battle Familar
   var BattleFamilar = { HP: 10 + (BFLevel * 5), BruteHP: 10, AC: 11 + Number(BFLevel), AtkRoll: INTMod + ProfiencyBonus, DDice: "1d8", DMod: 3 + Number(BFLevel), DType: "Force" };
+  //Mob Results
+  var MobBase = [1,1,0.9,0.9,0.8,0.8,0.7,0.7,0.6,0.6,0.5,0.5,0.4,0.4,0.3,0.3,0.2,0.2,0.1,0.1,0,0]
 
 //print Variables and set Thrall/Bolster/FamilarFriend bonuses
   //Give UndeadCount a value if not set
   if (UndeadCount < 1) {
     var UndeadCount = 0
   }
+  //Slot Calc
+  if(UndeadCount == 0){
+    var ADCreate = 0;
+    var ADControl = 0;
+  } else {
+    var ADCreate = Math.floor((UndeadCount - 1) / 2 + 3);
+    var ADControl = Math.floor((UndeadCount - 4) / 2 + 3);
+  };
 
-
+  
   console.log("Core Variables" + "\n" + "Wizard Level: "  + WizardLevel + "\n" + "Necromancer? " + Necromancer + "\n" +"INT Modifer: " + INTMod + "\n" + "PB: " + ProfiencyBonus + "\n" + "Horde Type: " + UndeadType + "\n" + "Horde Size: " + UndeadCount + "\n" + "Familar? " + FamilarType + "\n" + "Familar Friend? " + FamilarFriend + "\n" + "BF Level: " + BFLevel);
 
     //Undead Thralls
@@ -52,16 +65,18 @@ var  FamilarDamageTaken = document.getElementById("FamilarDamageTaken").value;
     var ThrallHP = 0
     var ThrallDMG = ""
   }
-  //Set Horde HP
+  //Set Horde Stats
   if (UndeadType == "Skeleton") {
-      var HordeHPSingle = Skeleton.HP + ThrallHP 
-      var HordeDDice = Skeleton.DDice
+      var HordeHPSingle = Skeleton.HP + ThrallHP
+      var HordeHit = Skeleton.AtkRoll 
       var HordeAC = Skeleton.AC
+      var HordeDDice = Skeleton.DDice
       var HordeDMod = Skeleton.DMod + " " + Skeleton.DType + ThrallDMG
     } else if (UndeadType == "Zombie") {
-      var HordeHPSingle = Zombie.HP + ThrallHP 
-      var HordeDDice = Zombie.DDice
+      var HordeHPSingle = Zombie.HP + ThrallHP
+      var HordeHit = Zombie.AtkRoll  
       var HordeAC = Zombie.AC
+      var HordeDDice = Zombie.DDice
       var HordeDMod = Zombie.DMod + " " + Skeleton.DType + ThrallDMG
     } else {
       var HordeHPSingle = 0
@@ -82,15 +97,17 @@ var  FamilarDamageTaken = document.getElementById("FamilarDamageTaken").value;
   }
 
 
-  //Familar
+  //Familar Stats
  if (FamilarType == "Skeleton") {
   var FamilarHP = Skeleton.HP + FamilarFriendHP
   var FamilarAC = Skeleton.AC
+  var FamilarHit = Skeleton.AtkRoll
   var FamilarDDice = Skeleton.DDice
   var FamilarDMod = " + " + Skeleton.DMod + " " + Skeleton.DType + ThrallDMG
 } else if (FamilarType == "Zombie") {
   var FamilarHP =  Zombie.HP + FamilarFriendHP
   var FamilarAC = Zombie.AC
+  var FamilarHit = Zombie.AtkRoll
   var FamilarDDice = Zombie.DDice
   var FamilarDMod = " + " + Zombie.DMod + " " + Zombie.DType + ThrallDMG
 } else {
@@ -109,6 +126,7 @@ if (BFLevel > 1) {
   }
   var FamilarDDice = BattleFamilar.DDice
   var FamilarDMod = " + " + BattleFamilar.DMod + " " + BattleFamilar.DType + ThrallDMG
+  var FamilarHit = BattleFamilar.AtkRoll
 }
 console.log("Other Variables" + "\n" + "Thrall HP " + ThrallHP + "\n" + "Thrall DMG " + ThrallDMG + "\n" + "Bolster " + Bolster + "\n" + "Familar Friend HP " + FamilarFriendHP)
 
@@ -118,7 +136,29 @@ var HordeHPCurrent = HordeHPTotal - HordeDMGTotal;
 var HordeCountLiving = Math.ceil(HordeHPCurrent / HordeHPSingle);
 var HordeHPRemainder = HordeHPCurrent - ((HordeCountLiving - 1 ) * HordeHPSingle);
 
+//Familar Info
+var FamilarHPCurrent = FamilarHP - FamilarDMGTotal;
 
+//Hit Calc
+var AdjustedAC = TargetAC - HordeHit
+if (AdjustedAC <= 0) {
+  var AdjustedAC = 0
+}
+if (Advantage == "Advantage") {
+
+} else if (Advantage == "Disadvantage") {
+
+} else {
+  var MobResult = MobBase[AdjustedAC + 1]
+  var HitCountPercent = MobBase[AdjustedAC + 1] * 100 + "%";
+};
+var HitCount = Math.round(MobResult * UndeadCount);
+
+//Damage Calc
+
+
+
+//Display
 document.getElementById("HordeTypeDisplay").textContent = UndeadType;
 document.getElementById("UndeadCountDisplay").textContent = HordeCountLiving;
 document.getElementById("HordeHPSingleDisplay").textContent = HordeHPRemainder;
@@ -126,10 +166,9 @@ document.getElementById("HordeHPTotalDisplay").textContent = HordeHPCurrent;
 document.getElementById("HordeACDisplay").textContent = HordeAC;
 document.getElementById("HordeDDiceDisplay").textContent = HordeDDice;
 document.getElementById("HordeDModDisplay").textContent = HordeDMod;
-
-
-//Familar Info
-var FamilarHPCurrent = FamilarHP - FamilarDMGTotal;
+document.getElementById("SlotsToDisplay").textContent = ADCreate + "/" + ADControl;
+document.getElementById("NumberOfHitsPercentDisplay").textContent = HitCountPercent;
+document.getElementById("NumberOfHitsCountDisplay").textContent = HitCount;
 
 document.getElementById("FamilarTypeDisplay").textContent = FamilarType
 document.getElementById("FamilarHPDisplay").textContent = FamilarHPCurrent
