@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Animate Dead</h2>
+
+<p>Enter Settings</p>
+
+<form id="Settings">
+    <div class="container">
+        <!-- PC/Horde Column -->
+        <div class="column">
+            <div class="group">
+                <label>Wizard Level</label>
+                <input type="number" id="WizardLevelSelect" min="1" max="20" placeholder="#" value="1"style="width: 30px;" checked>
+            </div>
+            <div class="group">
+                <label>Necromancer?</label>
+            <input type="checkbox" id="NecromancerSelect" checked>
+            </div>
+            <div class="group">
+                <label>INT Modifer</label>
+                <select id="INTModSelect" size="1">
+                    <option>+1</option>
+                    <option>+2</option>
+                    <option>+3</option>
+                    <option>+4</option>
+                    <option>+5</option>
+                    <option>+6</option>
+                    <option>+7</option>
+                    <option>+8</option>
+                    <option>+9</option>
+                    <option>+10</option>
+                </select>
+            </div>
+            <div class="group">
+                <label>Horde Info</label>
+                <input type="number" id="UndeadCountSelect" min="0" placeholder="#" style="width: 40px;" checked>
+                <select id="UndeadTypeSelect" size="1">
+                    <option>Skeleton</option>
+                    <option>Zombie</option>
+                </select>
+            </div>
+        </div>
+        <!-- Familar Column -->
+        <div class="column">
+            <div class="group">
+                <label>Familar Type</label>
+                <select id="FamilarTypeSelect" size="1">
+                    <option>None</option>
+                    <option>Skeleton</option>
+                    <option>Zombie</option>
+                </select>
+            </div>
+            <div class="group">
+                <label>Familar Friend?</label>
+                <input type="checkbox" id="FamilarFriendSelect">
+            </div>
+            <div class="group">
+              <label>Battle Familar Level</label>
+              <select id="BFLevelSelect" size="1">
+                    <option>No</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                    <option>5</option>
+                    <option>6</option>
+                    <option>7</option>
+                    <option>8</option>
+                    <option>9</option>
+                </select>
+                <label>Brute?</label>
+                <input type="checkbox" id="BruteSelect" checked>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <!-- Horde Status -->
+        <div class="column">
+            <p>Horde Type: <span id="HordeTypeDisplay">Skeleton</span><br>
+                Alive:  <span id="UndeadCountDisplay">0</span>, Single Unit HP: <span id="HordeHPSingleDisplay">13</span>, Total HP: <span id="HordeHPTotalDisplay">0</span><br>
+                Damage: <span id="HordeDDiceDisplay">1d6</span> + <span id="HordeDModDisplay">3 Piercing</span><br>
+                Horde AC: <span id="HordeACDisplay">14</span>
+            </p>
+        </div>
+        <!-- Familar Status -->
+        <div class="column">
+            <p>Familar: <span id="FamilarTypeDisplay">None</span><br>
+                HP:  <span id="FamilarHPDisplay">0</span> <span id="FamilarTempHPDisplay"></span><br>
+                Damage: <span id="FamilarDDiceDisplay">0d0</span> <span id="FamilarDModDisplay"></span><br>
+                Familar AC: <span id="FamilarACDisplay">0</span>
+            </p>
+        </div>
+    </div>
+    <div class="container">
+        <div class="Column">
+            <textarea id="HordeDamageTaken" rows="5" cols="30" placeholder="Horde Damage Here"></textarea>
+        </div>
+        <div class="Column">
+            <textarea id="FamilarDamageTaken" rows="5" cols="30" placeholder="Familar Damage Here"></textarea>
+        </div>
+    </div>
+</form>
+
+<style>
+  .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two equal columns */
+    gap: 20px; /* Space between columns */
+  }
+
+  /* Stack columns on small screens */
+  @media (max-width: 600px) {
+    .container {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<!-- Test Zone -->
+
+
+
+<!-- Test Zone -->
+
+<script src="script.js"></script>
+</body>
+</html>
