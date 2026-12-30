@@ -175,8 +175,14 @@ var HitCount = Math.round(MobResult * HordeCountLiving);
 //Horde
 var HordeDDiceCount = Number(HordeDDice[0]);
 var HordeDDiceSize = Number(HordeDDice[2]);
-var HordeDamageSingle = ((HordeDDiceCount + HordeDDiceSize) / 2) + HordeDMod + Number(ThrallDMod);
+if (UndeadCount == 0 || HitCount <= 0){
+  var HordeDamageSingle = 0
+} else {
+  var HordeDamageSingle = ((HordeDDiceCount + HordeDDiceSize) / 2) + HordeDMod + Number(ThrallDMod);
+}
 var HordeDamageTotal = HordeDamageSingle * HitCount;
+
+//AoE Damge Calcs
 
 //Display
 document.getElementById("HordeTypeDisplay").textContent = UndeadType;
