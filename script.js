@@ -5,26 +5,27 @@ Settings.addEventListener("input", (event) => {
 //Set variables
   //Clear Console
   console.clear();
-var  WizardLevel = document.getElementById("WizardLevelSelect").value;
-var  Necromancer = document.getElementById("NecromancerSelect").checked;
-var  INTMod = document.getElementById("INTModSelect").value;
-var  UndeadType = document.getElementById("UndeadTypeSelect").value;
-var  UndeadCount = document.getElementById("UndeadCountSelect").value;
-var  FamiliarType = document.getElementById("FamiliarTypeSelect").value;
-var  FamiliarFriend = document.getElementById("FamiliarFriendSelect").checked;
-var  BFLevel = document.getElementById("BFLevelSelect").value;
-var  BFTypeBrute = document.getElementById("BruteSelect").checked;
-var  HordeDamageTaken = document.getElementById("HordeDamageTaken").value;
-var  FamiliarDamageTaken = document.getElementById("FamiliarDamageTaken").value;
-var  DamageMode = document.getElementById("DamageMode").value;
-var  Advantage = document.getElementById("AdvantageType").value;
-var  TargetAC = document.getElementById("TargetAC").value;
-var  AoEDensity = document.getElementById("AoEDensity").value;
-var  AoETypeCheck = document.getElementById("AoEType");
-var  AoEType = document.getElementById("AoEType").value;
-var  AoESizeByType = document.getElementById("AoESize");
-var  AoESize = document.getElementById("AoESize").value;
-var  AoEQuickCalc = document.getElementById("AoEQuickCalc").value;
+  var  WizardLevel = document.getElementById("WizardLevelSelect").value;
+  var  Necromancer = document.getElementById("NecromancerSelect").checked;
+  var  INTMod = document.getElementById("INTModSelect").value;
+  var  UndeadType = document.getElementById("UndeadTypeSelect").value;
+  var  UndeadCount = document.getElementById("UndeadCountSelect").value;
+  var  FamiliarType = document.getElementById("FamiliarTypeSelect").value;
+  var  FamiliarFriend = document.getElementById("FamiliarFriendSelect").checked;
+  var  BFLevel = document.getElementById("BFLevelSelect").value;
+  var  BFTypeBrute = document.getElementById("BruteSelect").checked;
+  var  HordeDamageTaken = document.getElementById("HordeDamageTaken").value;
+  var  FamiliarDamageTaken = document.getElementById("FamiliarDamageTaken").value;
+  var  DamageMode = document.getElementById("DamageMode").value;
+  var  Advantage = document.getElementById("AdvantageType").value;
+  var  TargetAC = document.getElementById("TargetAC").value;
+  var  AoEDensity = document.getElementById("AoEDensity").value;
+  var  AoETypeCheck = document.getElementById("AoEType");
+  var  AoEType = document.getElementById("AoEType").value;
+  var  AoESizeByType = document.getElementById("AoESize");
+  var  AoESize = document.getElementById("AoESize").value;
+  var  AoEQuickCalc = document.getElementById("AoEQuickCalc").value;
+  var  BolsterSelect = document.getElementById("BolsterSelect").checked;
 
 //Damage Math
   //Horde
@@ -58,6 +59,9 @@ var  AoEQuickCalc = document.getElementById("AoEQuickCalc").value;
   var CubeHit = [1,1,2,4,6,8,10,12,16,20];
   var CircHit = [1,3,6,10,16,20];
   var LineHit = [2,3,3,4,4,5,5,8,8,10];
+  //AoE Density Value
+  var DensityLow = 0.75
+  var DensityHigh = 1.25
 
   //Change AoE Sizes
   function swapAoE() {
@@ -121,10 +125,10 @@ var  AoEQuickCalc = document.getElementById("AoEQuickCalc").value;
     };
   //Death's Master (Bolster)
   if (WizardLevel >= 14 && Necromancer == true){
-    var Bolster = Math.floor(parseInt(WizardLevel)/2);
+    var BolsterValue = Math.floor(parseInt(WizardLevel)/2);
 
   } else {
-    var Bolster = 0;
+    var BolsterValue = 0;
   };
 
   //Familiar Friend
@@ -175,7 +179,7 @@ if (BFLevel > 1) {
 } else {
   var FamiliarAtkCount = ""
 }
-console.log("Other Variables" + "\n" + "Thrall HP " + ThrallHP + "\n" + "Thrall DMG " + ThrallDMod + "\n" + "Bolster " + Bolster + "\n" + "Familiar Friend HP " + FamiliarFriendHP);
+console.log("Other Variables" + "\n" + "Thrall HP " + ThrallHP + "\n" + "Thrall DMG " + ThrallDMod + "\n" + "Bolster " + BolsterValue + "\n" + "Familiar Friend HP " + FamiliarFriendHP);
 
 //OVERRIDES
 //Not Implimented
@@ -187,6 +191,10 @@ var HordeHPCurrent = HordeHPTotal - HordeDMGTotal;
 var HordeCountLiving = Math.ceil(HordeHPCurrent / HordeHPSingle);
 var HordeHPRemainder = HordeHPCurrent - ((HordeCountLiving - 1 ) * HordeHPSingle);
 var HordeDModTotal = HordeDMod + " " + HordeDType + ThrallComma + ThrallDMod + " " + ThrallDType;
+if (BolsterSelect == true) {
+  var HordeBolster = BolsterValue + " Temp HP each (" + BolsterValue * HordeCountLiving + " total)" 
+}
+
 
 //Familiar Info
 var FamiliarHPCurrent = FamiliarHP - FamiliarDMGTotal;
@@ -233,9 +241,9 @@ if (AoEType !== "Line") {
 };
 //AoE Density Modifer
 if (AoEDensity == "Low") {
-  AoEHit = Math.round(AoEHit * 0.75);
+  AoEHit = Math.round(AoEHit * DensityLow);
 } else if (AoEDensity == "High") {
-  AoEHit = Math.round(AoEHit * 1.25);
+  AoEHit = Math.round(AoEHit * DensityHigh);
 }
 //AoEs cant hit the dead
 if (AoEHit > HordeCountLiving) {
@@ -253,6 +261,7 @@ document.getElementById("UndeadCountDisplay").textContent = HordeCountLiving;
 document.getElementById("HordeHPSingleDisplay").textContent = HordeHPRemainder;
 document.getElementById("HordeHPTotalDisplay").textContent = HordeHPCurrent;
 document.getElementById("HordeACDisplay").textContent = HordeAC;
+document.getElementById("BolsterDisplay").textContent = HordeBolster;
 document.getElementById("HordeDDiceDisplay").textContent = HordeDDice;
 document.getElementById("HordeDModDisplay").textContent = HordeDModTotal;
 document.getElementById("SlotsToDisplay").textContent = ADCreate + "/" + ADControl;
