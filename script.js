@@ -10,12 +10,12 @@ var  Necromancer = document.getElementById("NecromancerSelect").checked;
 var  INTMod = document.getElementById("INTModSelect").value;
 var  UndeadType = document.getElementById("UndeadTypeSelect").value;
 var  UndeadCount = document.getElementById("UndeadCountSelect").value;
-var  FamilarType = document.getElementById("FamilarTypeSelect").value;
-var  FamilarFriend = document.getElementById("FamilarFriendSelect").checked;
+var  FamiliarType = document.getElementById("FamiliarTypeSelect").value;
+var  FamiliarFriend = document.getElementById("FamiliarFriendSelect").checked;
 var  BFLevel = document.getElementById("BFLevelSelect").value;
 var  BFTypeBrute = document.getElementById("BruteSelect").checked;
 var  HordeDamageTaken = document.getElementById("HordeDamageTaken").value;
-var  FamilarDamageTaken = document.getElementById("FamilarDamageTaken").value;
+var  FamiliarDamageTaken = document.getElementById("FamiliarDamageTaken").value;
 var  DamageMode = document.getElementById("DamageMode").value;
 var  Advantage = document.getElementById("AdvantageType").value;
 var  TargetAC = document.getElementById("TargetAC").value;
@@ -24,12 +24,13 @@ var  AoETypeCheck = document.getElementById("AoEType");
 var  AoEType = document.getElementById("AoEType").value;
 var  AoESizeByType = document.getElementById("AoESize");
 var  AoESize = document.getElementById("AoESize").value;
+var  AoEQuickCalc = document.getElementById("AoEQuickCalc").value;
 
 //Damage Math
   //Horde
   var HordeDMGTotal = HordeDamageTaken.trim().split(/\r?\n/).reduce((sum, line) => sum + (Number(line) || 0), 0);
-  //Familar
-  var FamilarDMGTotal = FamilarDamageTaken.trim().split(/\r?\n/).reduce((sum, line) => sum + (Number(line) || 0), 0);
+  //Familiar
+  var FamiliarDMGTotal = FamiliarDamageTaken.trim().split(/\r?\n/).reduce((sum, line) => sum + (Number(line) || 0), 0);
  
 
 //Data
@@ -40,8 +41,8 @@ var  AoESize = document.getElementById("AoESize").value;
   var Skeleton = { HP: 13, AC: 14, AtkRoll: 5, DDice: "1d6", DMod: 3, DType: "Piercing" };
   //Zombie
   var Zombie = { HP: 15, AC: 8, AtkRoll: 3, DDice: "1d6", DMod: 1, DType: "Bludgeoning" };
-  //Battle Familar
-  var BattleFamilar = { HP: 10 + (BFLevel * 5), BruteHP: 10, AC: 11 + Number(BFLevel), AtkRoll: INTMod + ProfiencyBonus, DDice: "1d8", DMod: 3 + Number(BFLevel), DType: "Force" };
+  //Battle Familiar
+  var BattleFamiliar = { HP: 10 + (BFLevel * 5), BruteHP: 10, AC: 11 + Number(BFLevel), AtkRoll: INTMod + ProfiencyBonus, DDice: "1d8", DMod: 3 + Number(BFLevel), DType: "Force" };
   //Mob Results
   var MobBase = [1,1,0.9,0.9,0.8,0.8,0.7,0.7,0.6,0.6,0.5,0.5,0.4,0.4,0.3,0.3,0.2,0.2,0.1,0.1,0,0];
   var MobAdv = [1,1,1,1,1,1,0.9,0.9,0.9,0.8,0.8,0.7,0.7,0.6,0.5,0.5,0.4,0.3,0.2,0.1,0,0];
@@ -51,8 +52,12 @@ var  AoESize = document.getElementById("AoESize").value;
   Cone: ["10ft", "15ft", "20ft", "25ft", "30ft", "35ft", "40ft", "45ft", "50ft", "55ft", "60ft"],
   Cube: ["5ft", "10ft", "15ft", "20ft", "25ft", "30ft", "35ft", "40ft", "45ft", "50ft"],
   Circular: ["5ft", "10ft", "15ft", "20ft", "25ft", "30ft"],
-  Line: ["30ft", "60ft", "90ft", "100ft", "120ft"]
+  Line: ["30ft, 5ft", "30ft, 10ft","60ft, 5ft", "90ft, 5ft", "100ft, 5ft", "60ft, 10ft", "120ft, 5ft", "90ft, 10ft", "100ft, 10ft", "120ft, 10ft"]
   };
+  var ConeHit = [1,1,2,3,5,5,8,8,9,10,12];
+  var CubeHit = [1,1,2,4,6,8,10,12,16,20];
+  var CircHit = [1,3,6,10,16,20];
+  var LineHit = [2,3,3,4,4,5,5,8,8,10];
 
   //Change AoE Sizes
   function swapAoE() {
@@ -67,7 +72,7 @@ var  AoESize = document.getElementById("AoESize").value;
     console.log("New value:", event.target.value);
   };
 
-//print Variables and set Thrall/Bolster/FamilarFriend bonuses
+//print Variables and set Thrall/Bolster/FamiliarFriend bonuses
   //Give UndeadCount a value if not set
   if (UndeadCount < 1) {
     var UndeadCount = 0;
@@ -82,7 +87,7 @@ var  AoESize = document.getElementById("AoESize").value;
   };
 
   
-  console.log("Core Variables" + "\n" + "Wizard Level: "  + WizardLevel + "\n" + "Necromancer? " + Necromancer + "\n" +"INT Modifer: " + INTMod + "\n" + "PB: " + ProfiencyBonus + "\n" + "Horde Type: " + UndeadType + "\n" + "Horde Size: " + UndeadCount + "\n" + "Familar? " + FamilarType + "\n" + "Familar Friend? " + FamilarFriend + "\n" + "BF Level: " + BFLevel);
+  console.log("Core Variables" + "\n" + "Wizard Level: "  + WizardLevel + "\n" + "Necromancer? " + Necromancer + "\n" +"INT Modifer: " + INTMod + "\n" + "PB: " + ProfiencyBonus + "\n" + "Horde Type: " + UndeadType + "\n" + "Horde Size: " + UndeadCount + "\n" + "Familiar? " + FamiliarType + "\n" + "Familiar Friend? " + FamiliarFriend + "\n" + "BF Level: " + BFLevel);
 
     //Undead Thralls
   if (WizardLevel >= 6 && Necromancer == true){
@@ -122,52 +127,59 @@ var  AoESize = document.getElementById("AoESize").value;
     var Bolster = 0;
   };
 
-  //Familar Friend
-  if (FamilarFriend == true){
-    var FamilarFriendHP = parseInt(WizardLevel)*2
+  //Familiar Friend
+  if (FamiliarFriend == true){
+    var FamiliarFriendHP = parseInt(WizardLevel)*2
   } else {
-    var FamilarFriendHP = 0
+    var FamiliarFriendHP = 0
   };
 
 
-  //Familar Stats
- if (FamilarType == "Skeleton") {
-  var FamilarHP = Skeleton.HP + FamilarFriendHP;
-  var FamilarAC = Skeleton.AC;
-  var FamilarHit = Skeleton.AtkRoll;
-  var FamilarDDice = Skeleton.DDice;
-  var FamilarDMod = Skeleton.DMod;
-  var FamilarDType = Skeleton.DType;
-  var FamilarDModTotal = FamilarDMod + " " + FamilarDType + ThrallComma + ThrallDMod + " " + ThrallDType;
-} else if (FamilarType == "Zombie") {
-  var FamilarHP =  Zombie.HP + FamilarFriendHP;
-  var FamilarAC = Zombie.AC;
-  var FamilarHit = Zombie.AtkRoll;
-  var FamilarDDice = Zombie.DDice;
-  var FamilarDMod = Zombie.DMod;
-  var FamilarDType = Zombie.DType;
-  var FamilarDModTotal = FamilarDMod + " " + FamilarDType + ThrallComma + ThrallDMod + " " + ThrallDType;
+  //Familiar Stats
+ if (FamiliarType == "Skeleton") {
+  var FamiliarHP = Skeleton.HP + FamiliarFriendHP;
+  var FamiliarAC = Skeleton.AC;
+  var FamiliarHit = Skeleton.AtkRoll;
+  var FamiliarDDice = Skeleton.DDice;
+  var FamiliarDMod = Skeleton.DMod;
+  var FamiliarDType = Skeleton.DType;
+  var FamiliarDModTotal = FamiliarDMod + " " + FamiliarDType + ThrallComma + ThrallDMod + " " + ThrallDType;
+} else if (FamiliarType == "Zombie") {
+  var FamiliarHP =  Zombie.HP + FamiliarFriendHP;
+  var FamiliarAC = Zombie.AC;
+  var FamiliarHit = Zombie.AtkRoll;
+  var FamiliarDDice = Zombie.DDice;
+  var FamiliarDMod = Zombie.DMod;
+  var FamiliarDType = Zombie.DType;
+  var FamiliarDModTotal = FamiliarDMod + " " + FamiliarDType + ThrallComma + ThrallDMod + " " + ThrallDType;
 } else {
-  var FamilarHP = 0;
-  var FamilarAC = 0;
-  var FamilarDDice = "0d0";
-  var FamilarDMod = "";
-  var FamilarDType = "";
+  var FamiliarHP = 0;
+  var FamiliarAC = 0;
+  var FamiliarDDice = "0d0";
+  var FamiliarDMod = "";
+  var FamiliarDType = "";
 }
-  //Battle Familar
+  //Battle Familiar
 if (BFLevel > 1) {
   if (BFTypeBrute == true) {
-    var FamilarTempHP = BattleFamilar.HP + 10;
-    var FamilarAC = BattleFamilar.AC + 2;
+    var FamiliarTempHP = BattleFamiliar.HP + 10;
+    var FamiliarAC = BattleFamiliar.AC + 2;
   } else {
-    var FamilarTempHP = BattleFamilar.HP;
-    var FamilarAC = BattleFamilar.AC;
+    var FamiliarTempHP = BattleFamiliar.HP;
+    var FamiliarAC = BattleFamiliar.AC;
   }
-  var FamilarDDice = BattleFamilar.DDice;
-  var FamilarDMod = " + " + BattleFamilar.DMod + " " + BattleFamilar.DType + ThrallDMG;
-  var FamilarHit = BattleFamilar.AtkRoll;
+  var FamiliarAtkCount = "Familiar Attack per turn: " + Math.floor(BFLevel / 2)
+  var FamiliarDDice = BattleFamiliar.DDice;
+  var FamiliarDMod = " + " + BattleFamiliar.DMod + " " + BattleFamiliar.DType + ThrallComma + ThrallDMod + " " + ThrallDType;
+  var FamiliarHit = BattleFamiliar.AtkRoll;
+} else {
+  var FamiliarAtkCount = ""
 }
-console.log("Other Variables" + "\n" + "Thrall HP " + ThrallHP + "\n" + "Thrall DMG " + ThrallDMod + "\n" + "Bolster " + Bolster + "\n" + "Familar Friend HP " + FamilarFriendHP);
+console.log("Other Variables" + "\n" + "Thrall HP " + ThrallHP + "\n" + "Thrall DMG " + ThrallDMod + "\n" + "Bolster " + Bolster + "\n" + "Familiar Friend HP " + FamiliarFriendHP);
+
+//OVERRIDES
+//Not Implimented
+//OVERRIDES
 
 //Horde Info
 var HordeHPTotal = UndeadCount * HordeHPSingle;
@@ -176,8 +188,8 @@ var HordeCountLiving = Math.ceil(HordeHPCurrent / HordeHPSingle);
 var HordeHPRemainder = HordeHPCurrent - ((HordeCountLiving - 1 ) * HordeHPSingle);
 var HordeDModTotal = HordeDMod + " " + HordeDType + ThrallComma + ThrallDMod + " " + ThrallDType;
 
-//Familar Info
-var FamilarHPCurrent = FamilarHP - FamilarDMGTotal;
+//Familiar Info
+var FamiliarHPCurrent = FamiliarHP - FamiliarDMGTotal;
 
 
 //Hit Calc
@@ -206,10 +218,34 @@ if (UndeadCount == 0 || HitCount <= 0){
   var HordeDamageSingle = ((HordeDDiceCount + HordeDDiceSize) / 2) + HordeDMod + Number(ThrallDMod);
 }
 var HordeDamageTotal = HordeDamageSingle * HitCount;
-
 //AoE Damge Calcs
-
-
+var AoESizePosition = AoESizeByType.selectedIndex;
+if (AoEType !== "Line") {
+  if (AoEType == "Cone") {
+    var AoEHit = ConeHit[AoESizePosition];
+  } else if (AoEType == "Cube") {
+    var AoEHit = CubeHit[AoESizePosition];
+  } else if (AoEType == "Circular") {
+    var AoEHit = CircHit[AoESizePosition];
+  };
+} else {
+  var AoEHit = LineHit[AoESizePosition];
+};
+//AoE Density Modifer
+if (AoEDensity == "Low") {
+  AoEHit = Math.round(AoEHit * 0.75);
+} else if (AoEDensity == "High") {
+  AoEHit = Math.round(AoEHit * 1.25);
+}
+//AoEs cant hit the dead
+if (AoEHit > HordeCountLiving) {
+  var AoEHit = HordeCountLiving;
+};
+//AoE Quick Calc
+var AoEQuickCalcResult = AoEQuickCalc * AoEHit
+if (Number.isNaN(AoEQuickCalcResult)) {
+  AoEQuickCalcResult = ""
+}
 
 //Display
 document.getElementById("HordeTypeDisplay").textContent = UndeadType;
@@ -224,11 +260,14 @@ document.getElementById("NumberOfHitsPercentDisplay").textContent = HitCountPerc
 document.getElementById("NumberOfHitsCountDisplay").textContent = HitCount;
 document.getElementById("DamageDealtSingleDisplay").textContent = HordeDamageSingle;
 document.getElementById("DamageDealtTotalDisplay").textContent = HordeDamageTotal;
+document.getElementById("AoEHitDisplay").textContent = AoEHit;
+document.getElementById("AoEQuickCalcDisplay").textContent = AoEQuickCalcResult;
 
-document.getElementById("FamilarTypeDisplay").textContent = FamilarType;
-document.getElementById("FamilarHPDisplay").textContent = FamilarHPCurrent;
-document.getElementById("FamilarTempHPDisplay").textContent = FamilarTempHP;
-document.getElementById("FamilarACDisplay").textContent = FamilarAC;
-document.getElementById("FamilarDDiceDisplay").textContent = FamilarDDice;
-document.getElementById("FamilarDModDisplay").textContent = FamilarDModTotal;
+document.getElementById("FamiliarTypeDisplay").textContent = FamiliarType;
+document.getElementById("FamiliarHPDisplay").textContent = FamiliarHPCurrent;
+document.getElementById("FamiliarTempHPDisplay").textContent = FamiliarTempHP;
+document.getElementById("FamiliarACDisplay").textContent = FamiliarAC;
+document.getElementById("BFAttackCountDisplay").textContent = FamiliarAtkCount;
+document.getElementById("FamiliarDDiceDisplay").textContent = FamiliarDDice;
+document.getElementById("FamiliarDModDisplay").textContent = FamiliarDModTotal;
 });

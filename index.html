@@ -42,22 +42,22 @@
                 </select>
             </div>
         </div>
-        <!-- Familar Column -->
+        <!-- Familiar Column -->
         <div class="column">
             <div class="group">
-                <label>Familar Type</label>
-                <select id="FamilarTypeSelect" size="1">
+                <label>Familiar Type</label>
+                <select id="FamiliarTypeSelect" size="1">
                     <option>None</option>
                     <option>Skeleton</option>
                     <option>Zombie</option>
                 </select>
             </div>
             <div class="group">
-                <label>Familar Friend?</label>
-                <input type="checkbox" id="FamilarFriendSelect">
+                <label>Familiar Friend?</label>
+                <input type="checkbox" id="FamiliarFriendSelect">
             </div>
             <div class="group">
-              <label>Battle Familar Level</label>
+              <label>Battle Familiar Level</label>
               <select id="BFLevelSelect" size="1">
                     <option>No</option>
                     <option>2</option>
@@ -84,12 +84,13 @@
                 Slot to Create/Control: <span id="SlotsToDisplay">0/0</span>
             </p>
         </div>
-        <!-- Familar Status -->
+        <!-- Familiar Status -->
         <div class="column">
-            <p>Familar: <span id="FamilarTypeDisplay">None</span><br>
-                HP:  <span id="FamilarHPDisplay">0</span> <span id="FamilarTempHPDisplay"></span><br>
-                Damage: <span id="FamilarDDiceDisplay">0d0</span> <span id="FamilarDModDisplay"></span><br>
-                Familar AC: <span id="FamilarACDisplay">0</span>
+            <p>Familiar: <span id="FamiliarTypeDisplay">None</span><br>
+                HP:  <span id="FamiliarHPDisplay">0</span> <span id="FamiliarTempHPDisplay"></span><br>
+                Damage: <span id="FamiliarDDiceDisplay">0d0</span> <span id="FamiliarDModDisplay"></span><br>
+                Familiar AC: <span id="FamiliarACDisplay">0</span><br>
+                <span id="BFAttackCountDisplay"></span>
             </p>
         </div>
     </div>
@@ -121,21 +122,22 @@
                     </select><br>
                     AoE Type: 
                     <select id="AoEType" size="1">
-                        <option>Cone</option>
-                        <option>Cube</option>
-                        <option>Circular</option>
-                        <option>Line</option>
+                        <option value="Cone">Cone</option>
+                        <option value="Cube">Cube</option>
+                        <option value="Circular">Circular</option>
+                        <option value="Line">Line</option>
                     </select><br>
                     Size: 
                     <select id="AoESize"></select><br>
-                    Number Hit: <span id="AoEHitDisplay">0</span><br>
+                    Number Hit: <span id="AoEHitDisplay"></span><br>
+                    AoE Quick Calc: <input type="number" id="AoEQuickCalc" style="width: 40px;" checked> <span id="AoEQuickCalcDisplay"></span>
                 </p>
             </div>
         </div>
         <div class="Column">
             <div class="textarea-container">
-                <textarea id="FamilarDamageTaken" rows="15" cols="17" placeholder="Familar Damage Here"></textarea>
-                <textarea id="FamilarTempDamageTaken" rows="15" cols="17" placeholder="Familar Temp HP Damage Here"></textarea>
+                <textarea id="FamiliarDamageTaken" rows="15" cols="17" placeholder="Familiar Damage Here"></textarea>
+                <textarea id="FamiliarTempDamageTaken" rows="15" cols="17" placeholder="Familiar Temp HP Damage Here"></textarea>
             </div>
         </div>
     </div>
