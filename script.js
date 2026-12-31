@@ -19,6 +19,11 @@ var  FamilarDamageTaken = document.getElementById("FamilarDamageTaken").value;
 var  DamageMode = document.getElementById("DamageMode").value;
 var  Advantage = document.getElementById("AdvantageType").value;
 var  TargetAC = document.getElementById("TargetAC").value;
+var  AoEDensity = document.getElementById("AoEDensity").value;
+var  AoETypeCheck = document.getElementById("AoEType");
+var  AoEType = document.getElementById("AoEType").value;
+var  AoESizeByType = document.getElementById("AoESize");
+var  AoESize = document.getElementById("AoESize").value;
 
 //Damage Math
   //Horde
@@ -41,6 +46,26 @@ var  TargetAC = document.getElementById("TargetAC").value;
   var MobBase = [1,1,0.9,0.9,0.8,0.8,0.7,0.7,0.6,0.6,0.5,0.5,0.4,0.4,0.3,0.3,0.2,0.2,0.1,0.1,0,0];
   var MobAdv = [1,1,1,1,1,1,0.9,0.9,0.9,0.8,0.8,0.7,0.7,0.6,0.5,0.5,0.4,0.3,0.2,0.1,0,0];
   var MobDis = [1,0.9,0.8,0.7,0.7,0.6,0.5,0.4,0.4,0.3,0.3,0.2,0.2,0.1,0.1,0.1,0.1,0,0,0,0,0];
+  //AoE Sizes
+  var AoETypes = {
+  Cone: ["10ft", "15ft", "20ft", "25ft", "30ft", "35ft", "40ft", "45ft", "50ft", "55ft", "60ft"],
+  Cube: ["5ft", "10ft", "15ft", "20ft", "25ft", "30ft", "35ft", "40ft", "45ft", "50ft"],
+  Circular: ["5ft", "10ft", "15ft", "20ft", "25ft", "30ft"],
+  Line: ["30ft", "60ft", "90ft", "100ft", "120ft"]
+  };
+
+  //Change AoE Sizes
+  function swapAoE() {
+    var NewAoEList = AoETypes[AoEType].map(
+      item => new Option(item, item.toLowerCase())
+    );
+
+    AoESizeByType.replaceChildren(...NewAoEList);
+  }
+  AoETypeCheck.onchange = function(event) {
+    swapAoE();
+    console.log("New value:", event.target.value);
+  };
 
 //print Variables and set Thrall/Bolster/FamilarFriend bonuses
   //Give UndeadCount a value if not set
@@ -183,6 +208,8 @@ if (UndeadCount == 0 || HitCount <= 0){
 var HordeDamageTotal = HordeDamageSingle * HitCount;
 
 //AoE Damge Calcs
+
+
 
 //Display
 document.getElementById("HordeTypeDisplay").textContent = UndeadType;

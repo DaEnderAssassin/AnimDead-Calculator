@@ -98,20 +98,38 @@
             <div class="textarea-container">
                 <textarea id="HordeDamageTaken" rows="15" cols="17" placeholder="Horde Damage Here"></textarea>
                 <!-- Damage Dealt -->
-                <p style="font-size: 16px;">Damage Mode:
-                <select id="DamageMode" size="1" style="width: 75px;">
-                    <option>Average</option>
-                    <option>Random (Not Implemented)</option>
-                </select>
-                <select id="AdvantageType" size="1">
-                    <option>Advantage</option>
-                    <option selected>None</option>
-                    <option>Disadvantage</option>
-                </select><br>
-                Target AC: <input type="number" id="TargetAC" min="1" max="25" placeholder="#" value="15" style="width: 30px;" checked><br>
-                Number of hits: <span id="NumberOfHitsPercentDisplay">50%</span> <span id="NumberOfHitsCountDisplay">0</span><br>
-                Total Damage: <span id="DamageDealtSingleDisplay">0</span> <span id="DamageDealtTotalDisplay">0</span>
-            </p>
+                <p style="font-size: 16px;">
+                    Damage Mode:
+                    <select id="DamageMode" size="1" style="width: 75px;">
+                        <option>Average</option>
+                        <option>Random (Not Implemented)</option>
+                    </select>
+                    <select id="AdvantageType" size="1">
+                        <option>Advantage</option>
+                        <option selected>None</option>
+                        <option>Disadvantage</option>
+                    </select><br>
+                    Target AC: <input type="number" id="TargetAC" min="1" max="25" placeholder="#" value="15" style="width: 30px;" checked><br>
+                    Number of hits: <span id="NumberOfHitsPercentDisplay">50%</span> <span id="NumberOfHitsCountDisplay">0</span><br>
+                    Total Damage: <span id="DamageDealtSingleDisplay">0</span> <span id="DamageDealtTotalDisplay">0</span><br>
+                    <br>
+                    AoE Density: 
+                    <select id="AoEDensity" size="1">
+                        <option>Low</option>
+                        <option selected>Medium</option>
+                        <option>High</option>
+                    </select><br>
+                    AoE Type: 
+                    <select id="AoEType" size="1">
+                        <option>Cone</option>
+                        <option>Cube</option>
+                        <option>Circular</option>
+                        <option>Line</option>
+                    </select><br>
+                    Size: 
+                    <select id="AoESize"></select><br>
+                    Number Hit: <span id="AoEHitDisplay">0</span><br>
+                </p>
             </div>
         </div>
         <div class="Column">
